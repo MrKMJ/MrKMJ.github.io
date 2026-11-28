@@ -31,12 +31,19 @@ function CodeWindow() {
         {'\n  '}
         <span className="c-key">stack</span>
         <span className="c-p">: [</span>
-        {codeCard.stack.map((s, i) => (
-          <span key={s}>
-            <span className="c-s">"{s}"</span>
-            <span className="c-p">{i < codeCard.stack.length - 1 ? ', ' : ''}</span>
-          </span>
-        ))}
+        {'\n    '}
+        {/* Two items per line so the array never overflows the window. */}
+        {codeCard.stack.map((s, i) => {
+          const last = i === codeCard.stack.length - 1;
+          return (
+            <span key={s}>
+              <span className="c-s">"{s}"</span>
+              <span className="c-p">,</span>
+              {last ? '' : i % 2 ? '\n    ' : ' '}
+            </span>
+          );
+        })}
+        {'\n  '}
         <span className="c-p">],</span>
         {'\n  '}
         <span className="c-key">openToWork</span>
